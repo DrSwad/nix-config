@@ -46,6 +46,7 @@ in
     settings = {
       # Default sorting is alphabetical, which puts file10 ahead of file2.
       mgr.sort_by = "natural";
+      mgr.linemode = "size";
 
       # The fetcher runs `git status` once per directory and hands each entry a
       # status. Two rules because files (`*`) and directories (`*/`) are matched
