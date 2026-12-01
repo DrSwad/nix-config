@@ -15,6 +15,14 @@
     # Untracked autoconfig.yml holds per-site permissions granted from prompts.
     loadAutoconfig = true;
 
+    settings = {
+      auto_save.session = true;
+      colors.webpage.darkmode.enabled = true;
+    };
+
+    # Per-URL settings only apply on the next navigation, hence the reload.
+    aliases.light = "config-cycle -t -u *://{url:host}/* colors.webpage.darkmode.enabled false true ;; reload";
+
     # Not via `settings`: HM flattens nested attrs into option paths, so a dict
     # key becomes part of the option name. Mutating keeps the default entry.
     # qutebrowser/qutebrowser#7846, unfixed in 3.7.0: hinting a contenteditable
