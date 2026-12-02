@@ -39,8 +39,8 @@ in
     plugins = { inherit (pkgs.yaziPlugins) git; };
 
     initLua = ''
-      -- `order` places the git sign among the linemode's other children.
-      require("git"):setup { order = 1500 }
+      -- Below the size column's order (1000), so sizes stay right-aligned.
+      require("git"):setup { order = 500 }
     '';
 
     settings = {
