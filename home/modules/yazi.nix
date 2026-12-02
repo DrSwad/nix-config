@@ -22,11 +22,19 @@ let
     '';
   };
 
-  zathura = inSession "zathura" pkgs.zathura;
   imv = inSession "imv" config.programs.imv.package;
+  zathura = inSession "zathura" config.programs.zathura.package;
 in
 {
   programs.imv.enable = true;
+
+  programs.zathura = {
+    enable = true;
+    options = {
+      recolor = true;
+      recolor-keephue = true;
+    };
+  };
 
   programs.yazi = {
     enable = true;
