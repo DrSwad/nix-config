@@ -23,6 +23,11 @@
       url = "git+ssh://git@github.com/DrSwad/Auditory-Reader?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nur-anotherhadi = {
+      url = "github:anotherhadi/nur-packages";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs = { nixpkgs, ... }@inputs: {

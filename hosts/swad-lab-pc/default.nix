@@ -6,6 +6,7 @@
     ../../modules/common.nix
     ../../modules/ollama.nix
     ../../modules/paseo.nix
+    ../../modules/settuings.nix
     ../../modules/timetagger.nix
     ./hardware-configuration.nix
   ];

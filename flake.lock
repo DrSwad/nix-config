@@ -74,6 +74,26 @@
         "type": "github"
       }
     },
+    "nur-anotherhadi": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796302180,
+        "narHash": "sha256-3rg12it8iwIgOEJ4vlugV9tmHl9IJ2cHlDKNkjmBlzE=",
+        "owner": "anotherhadi",
+        "repo": "nur-packages",
+        "rev": "1534e353b275ef6bce49324e4061c230b95c1eab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anotherhadi",
+        "repo": "nur-packages",
+        "type": "github"
+      }
+    },
     "paseo": {
       "inputs": {
         "nixpkgs": [
@@ -101,6 +121,7 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "nur-anotherhadi": "nur-anotherhadi",
         "paseo": "paseo"
       }
     }
