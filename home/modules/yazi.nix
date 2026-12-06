@@ -23,10 +23,13 @@ let
   };
 
   imv = inSession "imv" config.programs.imv.package;
+  mpv = inSession "mpv" config.programs.mpv.finalPackage;
   zathura = inSession "zathura" config.programs.zathura.package;
 in
 {
   programs.imv.enable = true;
+
+  programs.mpv.enable = true;
 
   programs.zathura = {
     enable = true;
@@ -67,16 +70,20 @@ in
       ];
 
       # orphan: viewers outlive yazi.
-      opener.pdf = [
-        { run = "${lib.getExe zathura} %s"; desc = "zathura"; orphan = true; }
-      ];
       opener.image = [
         { run = "${lib.getExe imv} %s"; desc = "imv"; orphan = true; }
       ];
+      opener.video = [
+        { run = "${lib.getExe mpv} %s"; desc = "mpv"; orphan = true; }
+      ];
+      opener.pdf = [
+        { run = "${lib.getExe zathura} %s"; desc = "zathura"; orphan = true; }
+      ];
 
       open.prepend_rules = [
-        { mime = "application/pdf"; use = [ "pdf" "reveal" ]; }
         { mime = "image/*"; use = [ "image" "reveal" ]; }
+        { mime = "video/*"; use = [ "video" "reveal" ]; }
+        { mime = "application/pdf"; use = [ "pdf" "reveal" ]; }
       ];
     };
 
