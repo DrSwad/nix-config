@@ -1,5 +1,15 @@
 { pkgs, ... }:
 
+let
+  scrollFocus = step: pkgs.writeText "qute-scroll-focus.js"
+    (builtins.readFile ./qutebrowser-scroll-focus.js + "\nquteScrollFocus(${step});\n");
+
+  editRich = pkgs.writeShellApplication {
+    name = "qute-edit-rich";
+    runtimeInputs = [ pkgs.wl-clipboard pkgs.diffutils ];
+    text = builtins.readFile ./qutebrowser-edit-rich.sh;
+  };
+in
 {
   programs.qutebrowser = {
     enable = true;
@@ -18,6 +28,7 @@
     settings = {
       auto_save.session = true;
       colors.webpage.darkmode.enabled = true;
+      editor.command = [ "ghostty" "--gtk-single-instance=false" "-e" "nvim" "{file}" "+call cursor({line}, {column})" ];
     };
 
     # Per-URL settings only apply on the next navigation, hence the reload.
@@ -38,6 +49,12 @@
     keyBindings.normal = {
       gg = "scroll top";
       G = "scroll bottom";
+      "," = "jseval -q -f ${scrollFocus "1"}";
+      "<" = "jseval -q -f ${scrollFocus "-1"}";
+    };
+
+    keyBindings.insert = {
+      "<Ctrl-e>" = "spawn --userscript ${editRich}/bin/qute-edit-rich";
     };
   };
 }
