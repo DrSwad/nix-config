@@ -1,3 +1,17 @@
+# Use an Android phone as a webcam and mic.
+#
+# How to use:
+#   1. Plug in the phone over USB with USB debugging on (accept the prompt).
+#   2. Run `phonecam` in a terminal and leave it open. Ctrl+C to stop.
+#   3. In your app, pick camera "Phone Camera" and mic "Phone Microphone".
+#
+# Extra options go straight to scrcpy, e.g.:
+#   phonecam --camera-facing=back        # use the rear camera
+#   phonecam --capture-orientation=0     # no flip (phone not on the mount)
+#   phonecam --camera-size=1280x720      # lower resolution
+#
+# Needs Android 12+. To check the phone is seen:
+#   nix shell nixpkgs#android-tools -c adb devices
 { config, pkgs, ... }:
 
 let
