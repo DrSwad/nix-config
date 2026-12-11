@@ -123,6 +123,7 @@ map({ 'n', 't' }, '<A-c>', function() show() end)
 map('t', '<A-n>', function() cycle(1) end)
 map('t', '<A-p>', function() cycle(-1) end)
 map('t', '<A-x>', close)
+map('t', '<A-Bslash>', '<C-\\><C-n>')
 vim.api.nvim_create_autocmd('BufEnter', { pattern = 'term://*', command = 'startinsert' })
 
 -- Python

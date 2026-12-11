@@ -61,7 +61,7 @@
 | Close terminal tab | `Alt+x` (terminal mode) |
 | Next / previous terminal tab | `Alt+n` / `Alt+p` (terminal mode) |
 | Focus terminal ↔ editor | `Alt+h/j/k/l` |
-| Exit terminal mode (to scroll or copy) | `Ctrl+\ Ctrl+N` |
+| Exit terminal mode (to scroll or copy) | `Alt+\` |
 
 ## Panes
 
