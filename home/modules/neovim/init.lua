@@ -79,7 +79,7 @@ local function show(buf)
     vim.api.nvim_win_set_buf(w, buf)
     vim.api.nvim_set_current_win(w)
   else
-    w = vim.api.nvim_open_win(buf, true, { split = 'below', win = -1, height = 15 })
+    w = vim.api.nvim_open_win(buf, true, { split = 'below', win = -1, height = math.floor(vim.o.lines * 3 / 4) })
     vim.w[w].term_panel = true
     vim.wo[w].winfixheight = true
   end
