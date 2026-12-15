@@ -1,10 +1,12 @@
-{ osConfig, pkgs, ... }:
+{ lib, osConfig, pkgs, ... }:
 
 {
   home.packages = [ pkgs.swaylock ];
 
   xdg.configFile."niri/config.kdl".text = ''
     ${osConfig.swad.niri.outputs}
+    environment {
+    ${lib.concatStrings (lib.mapAttrsToList (k: v: "  ${k} \"${v}\"\n") osConfig.swad.niri.environment)}}
     input {
       keyboard {
         xkb {

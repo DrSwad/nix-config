@@ -51,5 +51,8 @@
      KEYBOARD_KEY_700e6=capslock
   '';
 
+  # virgl (GL 4.1 via ANGLE/Metal) breaks Flutter and QtWebEngine.
+  swad.niri.environment.LIBGL_ALWAYS_SOFTWARE = "1";
+
   system.stateVersion = "26.05";
 }

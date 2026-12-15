@@ -33,6 +33,17 @@
     '';
   };
 
+  options.swad.niri.environment = lib.mkOption {
+    type = lib.types.attrsOf lib.types.str;
+    default = { };
+    example = { LIBGL_ALWAYS_SOFTWARE = "1"; };
+    description = ''
+      Per-host environment for everything niri spawns, rendered into the
+      `environment` block of ~/.config/niri/config.kdl. niri doesn't apply
+      it to itself.
+    '';
+  };
+
   config = {
     programs.niri.enable = true;
     systemd.user.services.niri.enableDefaultPath = false;
