@@ -3,12 +3,11 @@
 {
   imports = [
     ./home-manager.nix
-    ./joplin-desktop.nix
     ./mouseless.nix
     ./niri.nix
-    ./phonecam.nix
     ./remotes.nix
     ./tailscale.nix
+    ./timetagger.nix
     ./unstable.nix
   ];
 
@@ -38,7 +37,9 @@
     shell = pkgs.zsh;
     initialPassword = "changeme";
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPKX9zPPdXu6yfDNrklOgRm+Hj3Y3Ad5gVTRonvRIwaK swad-personal-laptop"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPKX9zPPdXu6yfDNrklOgRm+Hj3Y3Ad5gVTRonvRIwaK swad-personal-macos"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJspIQ1B1zZn1vhucM/akd4OW7H0ZyKt4gYBxK/HDgqe swad-lab-pc"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOpfE1tdTqmttzX6YPoT+i/e7mzPpcHhlsV+tRqc5ZUB swad-personal-nixos"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEx1hH1EXOBAAKyWDue3jI2KMMlTSUITc9GZE0utgHx7 wp100"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLz3t1Yrgdbh/XGllJDsUHeu94joyx+5B/Os4QaFKmL ipad-mini"
     ];

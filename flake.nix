@@ -36,5 +36,11 @@
       specialArgs = { inherit inputs; };
       modules = [ ./hosts/swad-lab-pc/default.nix ];
     };
+
+    nixosConfigurations."swad-personal-nixos" = nixpkgs.lib.nixosSystem {
+      system = "aarch64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [ ./hosts/swad-personal-nixos/default.nix ];
+    };
   };
 }

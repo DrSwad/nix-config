@@ -6,12 +6,15 @@
     ../../modules/common.nix
     ../../modules/ollama.nix
     ../../modules/paseo.nix
+    ../../modules/phonecam.nix
     ../../modules/settuings.nix
-    ../../modules/timetagger.nix
     ./hardware-configuration.nix
   ];
 
-  home-manager.users.swad = import ../../home/swad.nix;
+  home-manager.users.swad.imports = [
+    ../../home/swad.nix
+    ../../home/modules/pi.nix
+  ];
 
   # Boot (UEFI, systemd-boot)
   boot.loader.systemd-boot.enable = true;
@@ -32,6 +35,8 @@
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.production;
   };
+
+  swad.timetagger.server.enable = true;
 
   # efibootmgr for boot-order management
   environment.systemPackages = with pkgs; [ efibootmgr ];

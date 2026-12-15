@@ -13,7 +13,6 @@
     ./modules/neovim
     ./modules/niri.nix
     ./modules/packages.nix
-    ./modules/pi.nix
     ./modules/pueue.nix
     ./modules/qutebrowser.nix
     ./modules/shell.nix

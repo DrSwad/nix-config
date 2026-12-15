@@ -13,6 +13,11 @@
       # Stable trails upstream by weeks.
       claude-code = final.unstable.claude-code;
       atuin = final.unstable.atuin;
+
+      # NIXPKGS-PIN: Joplin sync rejects clients older than 3.7.0, and 26.05
+      # ships 3.5.x. Drop once this prints 3.7 or later:
+      #   nix eval --raw --inputs-from . nixpkgs#joplin-desktop.version
+      joplin-desktop = final.unstable.joplin-desktop;
     })
   ];
 }

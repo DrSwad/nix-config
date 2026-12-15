@@ -1,11 +1,10 @@
-{ lib, osConfig, pkgs, ... }:
+{ osConfig, pkgs, ... }:
 
 let
-  # Server is host-scoped in modules/timetagger.nix.
-  port = lib.last (lib.splitString ":" osConfig.systemd.services.timetagger.environment.TIMETAGGER_BIND);
+  inherit (osConfig.swad.timetagger) host port;
 
   goal = pkgs.writeScriptBin "goal" (
-    builtins.replaceStrings [ "@python@" "@port@" ] [ pkgs.python3.interpreter port ] (builtins.readFile ./goal.py)
+    builtins.replaceStrings [ "@python@" "@host@" "@port@" ] [ pkgs.python3.interpreter host (toString port) ] (builtins.readFile ./goal.py)
   );
 
   overlay = pkgs.writeTextDir "shell.qml" (

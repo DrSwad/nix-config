@@ -13,7 +13,7 @@ from pathlib import Path
 # NIXPKGS-PIN: written against TimeTagger 26.1.3. Per-tag targets live in
 # "taginfo #tag" settings as targets.day (hours), and t1 == t2 marks a running
 # record. Recheck both after nixpkgs bumps python3Packages.timetagger.
-API = "http://127.0.0.1:@port@/timetagger/api/v2/"
+API = "http://@host@:@port@/timetagger/api/v2/"
 TOKEN = Path.home() / ".config/timetagger/api-token"
 TAG = re.compile(r"#[\w/-]+")
 PAUSE = "⏸ pause"
