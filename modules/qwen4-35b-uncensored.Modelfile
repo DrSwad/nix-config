@@ -1,0 +1,23 @@
+# AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF @ 4facfd43a2c7e86ceca5197a7a20f86cee0939b5: Q8_0 + F16 mmproj.
+# Not pullable, so it's imported rather than listed in ollama.nix loadModels.
+# To recreate, from the repo root (~61 GB download; ollama create copies it
+# again, so the source can be deleted after). Drop --revision if that commit
+# is gone upstream.
+#   nix shell nixpkgs#python3Packages.huggingface-hub -c hf download \
+#     AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF --revision 4facfd43a2c7e86ceca5197a7a20f86cee0939b5 \
+#     Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf \
+#     Qwen4-35B-A3B-Uncensored-Q8_0-00002-of-00002.gguf \
+#     mmproj-Qwen4-35B-A3B-F16.gguf \
+#     --local-dir ~/models/qwen4-35b-uncensored
+#   ollama create qwen4-uncensored:35b-a3b-q8_0 -f modules/qwen4-35b-uncensored.Modelfile
+#   rm -rf ~/models/qwen4-35b-uncensored
+FROM /home/swad/models/qwen4-35b-uncensored/Qwen4-35B-A3B-Uncensored-Q8_0-*.gguf
+FROM /home/swad/models/qwen4-35b-uncensored/mmproj-Qwen4-35B-A3B-F16.gguf
+RENDERER qwen4
+PARSER qwen4
+PARAMETER temperature 1
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER min_p 0
+PARAMETER presence_penalty 0
+PARAMETER repeat_penalty 1

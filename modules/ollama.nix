@@ -11,13 +11,14 @@
   services.ollama = {
     enable = true;
 
-    # NIXPKGS-PIN: 26.05 ships ollama 0.32.3, but qwen3.8 needs >= 0.32.12. Move
+    # NIXPKGS-PIN: 26.05 ships ollama 0.32.3, but qwen4 needs >= 0.40.21. Move
     # back to stable once it carries a new enough ollama.
     # After a nixpkgs-unstable bump, this should fetch ollama, not build it:
     #   nix build --dry-run .#nixosConfigurations.swad-lab-pc.config.services.ollama.package
     # If it builds, cache.nixos-cuda.org hasn't caught up with that rev yet.
     package = pkgs.unstable.ollama-cuda;
 
+    # qwen4-uncensored is imported via ./qwen4-35b-uncensored.Modelfile, not pulled.
     loadModels = [ "gemma4:12b" "qwen3.8:27b-q8_0" ];
 
     environmentVariables = {

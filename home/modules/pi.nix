@@ -60,6 +60,17 @@ in
           thinkingLevelMap = { off = "none"; minimal = null; };
         }
         {
+          id = "qwen4-uncensored:35b-a3b-q8_0";
+          reasoning = true;
+          input = [ "text" "image" ];
+          inherit contextWindow;
+          # Ollama's qwen4 renderer runs minimal and medium as high; medium stays
+          # because it is Pi's default level.
+          thinkingLevelMap = { off = "none"; minimal = null; xhigh = "xhigh"; };
+          # Qwen's non-thinking sampling; the Modelfile has the thinking values.
+          samplingParamsByThinkingLevel.off = { temperature = 0.7; top_p = 0.8; presence_penalty = 1.5; };
+        }
+        {
           id = "gemma4:12b";
           input = [ "text" "image" ];
           inherit contextWindow;
