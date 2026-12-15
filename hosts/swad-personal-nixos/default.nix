@@ -46,9 +46,11 @@
 
   # macOS remaps Caps Lock to Right Option (hidutil), since UTM otherwise sends
   # it as a lock toggle; restore it here for mouseless's tap-hold binding.
+  # The ISO key left of Z arrives as KEY_102ND (`<` on a US layout).
   services.udev.extraHwdb = ''
     evdev:input:b0003v0627p0001*
      KEYBOARD_KEY_700e6=capslock
+     KEYBOARD_KEY_70064=grave
   '';
 
   # virgl (GL 4.1 via ANGLE/Metal) breaks Flutter and QtWebEngine.
