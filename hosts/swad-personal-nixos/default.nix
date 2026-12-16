@@ -56,5 +56,15 @@
   # virgl (GL 4.1 via ANGLE/Metal) breaks Flutter and QtWebEngine.
   swad.niri.environment.LIBGL_ALWAYS_SOFTWARE = "1";
 
+  # Fits macOS full screen on the 14" panel at the default 1512x982 scaling
+  # (notch excluded), with UTM's Retina Mode on. UTM can't auto-resize under
+  # Wayland (SPICE agent is X11-only).
+  swad.niri.outputs = ''
+    output "Virtual-1" {
+      mode custom=true "3024x1890@60"
+      scale 2
+    }
+  '';
+
   system.stateVersion = "26.05";
 }
